@@ -5,6 +5,8 @@
 # 2026-09-26 - Brought in matplotlib.pylot since used here and also numpy
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-24 - Added clean-up section at the end
+# 2026-12-08 - Adjusted clean-up list - added component_list_minimum
+# 2026-12-08 - Change to time_discrete_states
 # ------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -164,26 +166,8 @@ def describe(name, decimals=3):
     if name == "culture":
         print("Reactor culture human-induced pluripotent stem cells - hiPSCs")
 
-    elif name in ["broth", "liquidphase", "liquid-phase" "media"]:
-
-        X = model.get("liquidphase.X")[0]
-        X_description = model.get_variable_description("liquidphase.X")
-        X_mw = model.get("liquidphase.mw[1]")[0]
-        G = model.get("liquidphase.G")[0]
-        G_description = model.get_variable_description("liquidphase.G")
-        G_mw = model.get("liquidphase.mw[2]")[0]
-        L = model.get("liquidphase.L")[0]
-        L_description = model.get_variable_description("liquidphase.L")
-        L_mw = model.get("liquidphase.mw[3]")[0]
-
-        print("Reactor broth substances included in the model")
-        print()
-        print(X_description, "   index = ", X, "molecular weight = ", X_mw, "Da")
-        print(G_description, " index = ", G, "molecular weight = ", G_mw, "Da")
-        print(L_description, " index = ", L, "molecular weight = ", L_mw, "Da")
-
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -204,8 +188,8 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck
-del model, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
