@@ -7,7 +7,6 @@
 # 2026-09-14 - Move definition of stateValue to the fmu_explore_pyfmi module ver 1.2.0
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-12-08 - Keep model just for option, and extract MSL_usage, MSL_version, and BPL_version
-# 2026-12-08 - Change to time_discrete_states and introduce clean-up section at the end
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
